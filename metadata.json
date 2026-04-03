@@ -1,0 +1,5 @@
+{
+  "name": "WhatsApp PDF Automation",
+  "description": "Automated PDF delivery via WhatsApp using Express and WPPConnect integration.",
+  "requestFramePermissions": []
+}
