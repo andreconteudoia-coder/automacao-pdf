@@ -3,8 +3,8 @@ import bodyParser from 'body-parser';
 import cors from 'cors';
 import path from 'path';
 import { createServer as createViteServer } from 'vite';
-import { formatPhone } from './utils.js';
-import { initWhatsApp, enviarWhatsApp } from './whatsapp.js';
+import { formatPhone } from './utils';
+import { initWhatsApp, enviarWhatsApp } from './whatsapp';
 
 async function startServer() {
   const app = express();
