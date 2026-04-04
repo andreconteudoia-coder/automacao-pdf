@@ -1,8 +1,6 @@
 import express from 'express';
 import bodyParser from 'body-parser';
 import cors from 'cors';
-import path from 'path';
-import { createServer as createViteServer } from 'vite';
 import { formatPhone } from './utils';
 import { initWhatsApp, enviarWhatsApp } from './whatsapp';
 
@@ -15,53 +13,36 @@ async function startServer() {
   app.use(bodyParser.json());
 
   // Endpoint Webhook
- app.post('/webhook', async (req, res) => {
-  try {
-    const { customer, product } = req.body;
+  app.post('/webhook', async (req, res) => {
+    try {
+      const { customer, product } = req.body;
 
-    console.log('Webhook recebido:', JSON.stringify(req.body, null, 2));
+      console.log('Webhook recebido:', JSON.stringify(req.body, null, 2));
 
-    if (!customer?.phone || !product?.name) {
-      console.warn('Dados incompletos no webhook.');
-      return res.status(400).json({ error: 'Dados incompletos' });
+      if (!customer?.phone || !product?.name) {
+        console.warn('Dados incompletos no webhook.');
+        return res.status(400).json({ error: 'Dados incompletos' });
+      }
+
+      const telefone = formatPhone(customer.phone);
+      const produto = product.name;
+
+      await enviarWhatsApp(telefone, produto);
+
+      return res.status(200).json({ success: true });
+
+    } catch (error) {
+      console.error('Erro no webhook:', error);
+      return res.status(500).json({ error: 'Erro interno' });
     }
-
-    const telefone = formatPhone(customer.phone);
-    const produto = product.name;
-
-    await enviarWhatsApp(telefone, produto);
-
-    return res.status(200).json({ success: true });
-
-  } catch (error) {
-    console.error('Erro no webhook:', error);
-    return res.status(500).json({ error: 'Erro interno' });
-  }
-});
-
-  // Health check
-  app.get('/api/health', (req, res) => {
-    res.json({ status: 'ok', whatsapp: 'initializing' });
   });
 
-  // Vite middleware for development
-  if (process.env.NODE_ENV !== 'production') {
-    const vite = await createViteServer({
-      server: { middlewareMode: true },
-      appType: 'spa',
-    });
-    app.use(vite.middlewares);
-  } else {
-    const distPath = path.join(process.cwd(), 'dist');
-    app.use(express.static(distPath));
-    app.get('*', (req, res) => {
-      res.sendFile(path.join(distPath, 'index.html'));
-    });
-  }
+  // Health check simples
+  app.get('/', (req, res) => {
+    res.send('API rodando 🚀');
+  });
 
-  
-
-  // Inicializa o WhatsApp Client antes de subir o servidor
+  // Inicializa WhatsApp
   try {
     await initWhatsApp();
     console.log('WhatsApp Client pronto.');
@@ -70,10 +51,7 @@ async function startServer() {
   }
 
   app.listen(PORT, '0.0.0.0', () => {
-    console.log(`Servidor rodando em http://localhost:${PORT}`);
-    console.log('Para rodar localmente:');
-    console.log('1. npm install');
-    console.log('2. node src/server.ts');
+    console.log(`Servidor rodando na porta ${PORT}`);
   });
 }
 
