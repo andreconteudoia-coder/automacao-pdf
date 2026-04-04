@@ -1,3 +1,2 @@
-2026/04/03-23:20:17.683 adfc Reusing MANIFEST C:\Users\Oem\3D Objects\aplicativos ia\automacoes\Joice\tokens\session-bot\Default\Sync Data\LevelDB/MANIFEST-000001
-2026/04/03-23:20:17.685 adfc Recovering log #3
-2026/04/03-23:20:17.686 adfc Reusing old log C:\Users\Oem\3D Objects\aplicativos ia\automacoes\Joice\tokens\session-bot\Default\Sync Data\LevelDB/000003.log 
+2026/04/04-07:01:55.595 1808 Creating DB C:\Users\Oem\3D Objects\aplicativos ia\automacoes\Joice\tokens\session-bot\Default\Sync Data\LevelDB since it was missing.
+2026/04/04-07:01:55.682 1808 Reusing MANIFEST C:\Users\Oem\3D Objects\aplicativos ia\automacoes\Joice\tokens\session-bot\Default\Sync Data\LevelDB/MANIFEST-000001

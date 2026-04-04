@@ -1,3 +1,2 @@
-2026/04/03-23:20:18.095 a5e8 Reusing MANIFEST C:\Users\Oem\3D Objects\aplicativos ia\automacoes\Joice\tokens\session-bot\Default\shared_proto_db\metadata/MANIFEST-000001
-2026/04/03-23:20:18.096 a5e8 Recovering log #3
-2026/04/03-23:20:18.096 a5e8 Reusing old log C:\Users\Oem\3D Objects\aplicativos ia\automacoes\Joice\tokens\session-bot\Default\shared_proto_db\metadata/000003.log 
+2026/04/04-07:01:56.299 9494 Creating DB C:\Users\Oem\3D Objects\aplicativos ia\automacoes\Joice\tokens\session-bot\Default\shared_proto_db\metadata since it was missing.
+2026/04/04-07:01:56.373 9494 Reusing MANIFEST C:\Users\Oem\3D Objects\aplicativos ia\automacoes\Joice\tokens\session-bot\Default\shared_proto_db\metadata/MANIFEST-000001

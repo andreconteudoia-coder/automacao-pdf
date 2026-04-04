@@ -1,3 +1,2 @@
-2026/04/03-23:20:17.832 75a0 Reusing MANIFEST C:\Users\Oem\3D Objects\aplicativos ia\automacoes\Joice\tokens\session-bot\Default\Local Storage\leveldb/MANIFEST-000001
-2026/04/03-23:20:17.847 75a0 Recovering log #3
-2026/04/03-23:20:17.850 75a0 Reusing old log C:\Users\Oem\3D Objects\aplicativos ia\automacoes\Joice\tokens\session-bot\Default\Local Storage\leveldb/000003.log 
+2026/04/04-07:01:55.989 61e4 Creating DB C:\Users\Oem\3D Objects\aplicativos ia\automacoes\Joice\tokens\session-bot\Default\Local Storage\leveldb since it was missing.
+2026/04/04-07:01:56.104 61e4 Reusing MANIFEST C:\Users\Oem\3D Objects\aplicativos ia\automacoes\Joice\tokens\session-bot\Default\Local Storage\leveldb/MANIFEST-000001
