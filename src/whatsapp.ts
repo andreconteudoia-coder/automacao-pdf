@@ -1,9 +1,6 @@
-import * as wppconnect from '@wppconnect-team/wppconnect';
-import { productMap } from './utils.js';
+let client: any = null;
 
-
-let client: any;
-
+// INICIALIZA
 export async function initWhatsApp() {
   client = await wppconnect.create({
     session: 'session-bot',
@@ -14,8 +11,19 @@ export async function initWhatsApp() {
   });
 }
 
+// VERIFICA SE ESTÁ PRONTO
+function isClientReady() {
+  return client !== null;
+}
+
+// ENVIO
 export async function enviarWhatsApp(numero: string, produto: string) {
   try {
+    if (!isClientReady()) {
+      console.log('WhatsApp ainda não está pronto.');
+      return;
+    }
+
     const pdf = getPdfByProduto(produto);
 
     if (!pdf) {
@@ -36,14 +44,3 @@ export async function enviarWhatsApp(numero: string, produto: string) {
     console.error('Erro ao enviar:', error);
   }
 }
-
-// 📁 MAPA DE PRODUTOS
-function getPdfByProduto(produto: string): string | undefined {
-  const mapa: Record<string, string> = {
-    'ebook_oracao': 'https://drive.google.com/SEU_LINK_ORACAO',
-    'ebook_emagrecimento': 'https://drive.google.com/SEU_LINK_EMAGRECIMENTO',
-  };
-
-  return mapa[produto.toLowerCase()];
-}
-
