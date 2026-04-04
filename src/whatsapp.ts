@@ -43,4 +43,5 @@ export async function enviarWhatsApp(numero: string, produto: string) {
   } catch (error) {
     console.error('Erro ao enviar:', error);
   }
+  
 }
