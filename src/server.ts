@@ -59,6 +59,8 @@ async function startServer() {
     });
   }
 
+  
+
   // Inicializa o WhatsApp Client antes de subir o servidor
   try {
     await initWhatsApp();
