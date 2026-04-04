@@ -46,7 +46,7 @@ export async function enviarWhatsApp(numero: string, produto: string) {
 
   function getPdfByProduto(produto: string): string | undefined {
   const mapa: Record<string, string> = {
-    'ebook_oracao': 'https://drive.google.com/uc?export=download&id=ID1',
+    'ebook_oracao': 'https://drive.google.com/file/d/10x82MQOumFit0Bz4ALxZQm8__clmdBWR/view?usp=drive_link',
     'ebook_emagrecimento': 'https://drive.google.com/uc?export=download&id=ID2',
   };
 
