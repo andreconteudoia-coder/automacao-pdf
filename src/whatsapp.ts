@@ -14,6 +14,7 @@ export async function initWhatsApp() {
   } catch (error) {
     console.error('Erro ao iniciar WhatsApp:', error);
   }
+  
 }
 
 export async function enviarWhatsApp(numero: string, produto: string) {
@@ -23,14 +24,32 @@ export async function enviarWhatsApp(numero: string, produto: string) {
       return;
     }
 
+    const pdf = getPdfByProduto(produto);
+
+    if (!pdf) {
+      console.log('Produto não encontrado:', produto);
+      return;
+    }
+
     await client.sendFile(
       `${numero}@c.us`,
-      'https://drive.google.com/drive/folders/1J-9oehjvlUcouG9kNElD44GWrHq3u4sq',
+      pdf,
       'material.pdf',
       'Aqui está seu material 📄🔥'
     );
 
+    console.log('Enviado com sucesso');
+
   } catch (error) {
     console.error('Erro ao enviar:', error);
   }
+
+  function getPdfByProduto(produto: string): string | undefined {
+  const mapa: Record<string, string> = {
+    'ebook_oracao': 'https://drive.google.com/uc?export=download&id=ID1',
+    'ebook_emagrecimento': 'https://drive.google.com/uc?export=download&id=ID2',
+  };
+
+  return mapa[produto.toLowerCase()];
+}
 }
